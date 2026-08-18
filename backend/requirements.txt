@@ -1,0 +1,25 @@
+# Runtime dependencies. Transitive packages are resolved by pip; only the
+# direct dependencies of this project are pinned here.
+Django==5.2.17
+djangorestframework==3.16.1
+django-cors-headers==4.7.0
+python-dotenv==1.2.3
+openai==1.99.9
+# gTTS pins click<8.2, which keeps the transitive `click` below the version
+# that fixes PYSEC-2026-2132. That advisory affects click's CLI parameter
+# handling; this project imports gtts.tts.gTTS directly and never invokes the
+# gtts-cli entry point, so the affected code path is unreachable here. The
+# advisory is ignored explicitly in .github/workflows/ci.yml -- revisit if gTTS
+# relaxes the pin.
+gTTS==2.5.4
+pydub==0.25.1
+# pydub imports the stdlib audioop module, which was removed in Python 3.13.
+audioop-lts==0.2.2; python_version >= "3.13"
+requests==2.34.2
+whitenoise==6.9.0
+gunicorn==23.0.0
+
+# Optional database drivers. SQLite is the zero-config default and needs no
+# driver; install one of these only when pointing DB_ENGINE at a server.
+# mysqlclient==2.2.7
+# psycopg[binary]==3.2.3

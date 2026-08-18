@@ -1,0 +1,31 @@
+# Keep secrets, local state and build noise out of the image and build context.
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+.venv/
+venv/
+env/
+envVoiceG/
+
+# Local database and user recordings must never be baked into an image.
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+tests/
+*.md
+.git/
+.gitignore
+.dockerignore
+Dockerfile

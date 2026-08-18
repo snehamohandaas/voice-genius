@@ -1,0 +1,43 @@
+# Normalise line endings so a checkout is identical on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Files that must keep LF even on Windows: these run inside Linux containers,
+# where a CRLF shebang or entrypoint line fails with "no such file or directory".
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.Dockerfile text eol=lf
+.dockerignore text eol=lf
+entrypoint* text eol=lf
+
+# Windows-only scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Explicit source types.
+*.py text eol=lf diff=python
+*.js text eol=lf
+*.jsx text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+
+# Binary assets: never converted, never diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text eol=lf
+*.mp3 binary
+*.wav binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.sqlite3 binary
+
+# Lockfiles are generated; collapse them in review diffs.
+package-lock.json linguist-generated=true -diff
